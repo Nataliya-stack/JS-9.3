@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
+  </script>
+ <style type="text/tailwindcss">
+    body {             
+      background-image: url("./img/bggg.jpg"); 
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      width: 80%;
+      margin: 0 auto;
+      min-height: 100vh; 
+      display: flex;
+      flex-direction: column;
+      align-items: center; 
+      overflow-x: hidden;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;      
+      }
+      
+    .cloud-container {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important; 
+      justify-content: space-evenly !important;
+      align-items: center !important; 
+      margin-top: 50px !important;
+      width: 100% !important; 
+      max-width: 800px !important; 
+      gap: 30px !important; 
+    }
+    
+    .block {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important; 
+      max-width: 320px !important; 
+    }
+
+    @media (min-width: 640px) {
+      .block {
+        width: auto !important; 
+      }
+    }
+
+    button {
+      border: 2px solid #a3004c;
+      padding: 8px; 
+      cursor: pointer;
+      background-color: #fde0e4;
+      color: #a3004c;
+      border-radius: 6px;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    .option {
+      border: 2px solid #a3004c;
+      padding: 4px;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .respuesta {
+      display: none;
+    }
+
+   .cloud-box {
+      width: 450px !important;
+      height: 450px !important;
+      max-width: calc(100vw - 32px) !important; 
+      max-height: calc(100vw - 32px) !important; 
+      background: #fff;
+      border: 5px solid #ff69b4; 
+      border-radius: 100px; 
+      position: relative;
+      margin: 15px !important;
+      flex-shrink: 0 !important; 
+      box-sizing: border-box !important;
+      padding: 50px 35px 35px 35px !important; 
+    }
+
+    #lista-compras {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 350px !important; 
+      overflow-y: auto !important; 
+      padding-right: 5px !important;
+    }
+
+    .cloud-box::after {
+      content: '';
+      position: absolute;
+      background: #fff;
+      border: 5px solid #ff69b4;
+      border-bottom: none; 
+      width: 80px;
+      height: 80px;
+      top: -30px;
+      left: 40px;
+      border-radius: 50%;
+    }
+
+    .cloud-box::before {
+      content: '';
+      position: absolute;
+      background: #fff;
+      border: 5px solid #ff69b4;
+      border-bottom: none;
+      width: 130px;
+      height: 130px;
+      top: -50px;
+      right: 40px;
+      border-radius: 50%;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        width: 95%; 
+      }
+      .top-title-mobile {
+        font-size: 40px !important; 
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+      }
+      .top-row-mobile {
+        flex-direction: column !important; 
+        gap: 10px !important;
+        margin-bottom: 16px !important;
+      }
+      .top-row-mobile input {
+        width: 100% !important; 
+        padding: 6px 0 !important;
+        text-align: center;
+      }
+      .top-inputs-mobile {
+        flex-direction: column !important; 
+        gap: 12px !important;
+      }
+      .top-inputs-mobile select,
+      .top-inputs-mobile input {
+        width: 100% !important; 
+        flex: none !important;
+      }
+      
+      .cloud-box::before {
+        width: 28% !important;
+        height: 28% !important;
+        top: -11% !important;
+        right: 8% !important;
+      }
+      .cloud-box::after {
+        width: 18% !important;
+        height: 18% !important;
+        top: -7% !important;
+        left: 8% !important;
+      }
+
+      label {
+        text-align: center !important;
+      }
+  
+    @media (max-width: 640px) {
+      #lista-compras {
+        max-height: calc(100vw - 110px) !important; 
+      }
+    } 
+  }
+  </style>  
+  <link rel="shortcut icon" href="shopping-cart.svg" type="image/svg">
+  <title>JS - 9.3</title>
+</head>
+
+<body>  
+    
+      <h1 class="font-bold text-6xl my-10 text-center text-pink-800 top-title-mobile">TAREAS</h1>       
+      
+      <p class="flex flex-row justify-center gap-10 mb-6 text-2xl w-full max-w-2xl top-row-mobile">
+        <label for="input">Escribe tu tarea aqui:</label>
+        <input type="text" id="input" class="border-amber-950 border-2 rounded-lg px-4 bg-white text-black" placeholder="Escribe tu tarea aqui:">
+      </p>
+
+      <div class="flex flex-row gap-10 w-full max-w-2xl top-inputs-mobile">
+        <select id="select" class="flex flex-1 text-2xl border-2 border-pink-300 rounded-lg p-1 bg-white text-black">
+          <option value="" disabled selected class="bg-gray-300 text-gray-900">Selecciona prioridad</option>
+          <option>💗 Urgente 💗</option>
+          <option>💙 Alta 💙</option>
+          <option>💚 Media 💚</option>
+          <option>💛 Baja 💛</option>
+        </select>
+        <input id="input" type="date" class="option flex flex-1 text-center justify-center bg-white text-black">
+      </div>
+   
+    <div class="cloud-container" id="menu">
+      <div id="tareas-list" class="cloud-box flex flex-col items-center">
+        <ol start="0" id="lista-compras" class="text-black mt-0"></ol>
+      </div>      
+      <div class="block gap-6">
+        <button onclick="anadTareas()">ANADIR TAREA</button>
+        <button onclick="mosTareas()">MOSTRAR TODAS LAS TAREAS</button>
+        <button onclick="elimTareas()">ELIMINAR TAREA</button>
+        <button onclick="salDeApp()">SALIR DE LA APLICACION</button>
+      </div>    
+    </div>
+  
+    <div id="mensaje" class="respuesta">Gracias</div>
+   
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="./js/app.js"></script>
+</body>
+
+</html>
